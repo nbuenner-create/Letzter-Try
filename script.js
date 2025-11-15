@@ -9,6 +9,7 @@ const trainings = {
   health: ["Cardio","Bauch Training","Dehnen","Plyometrics"]
 };
 
+// Beschreibungen
 const descriptions = {
   "Schulterdrücken":"Stärkt die vordere und seitliche Schulter.",
   "Lateral Raises":"Isoliert die seitlichen Schultern.",
@@ -69,10 +70,20 @@ const modalClose = document.getElementById("modal-close");
 function openModal(ex){
   modalTitle.innerText = ex;
   modalText.innerText = descriptions[ex] || "Keine Beschreibung vorhanden.";
-  modalImg.src = "https://source.unsplash.com/featured/?gym," + encodeURIComponent(ex);
+
+  // Stabile Unsplash-Bilder
+  // Fallback: generisches Fitnessbild
+  const url = `https://source.unsplash.com/400x300/?fitness,${encodeURIComponent(ex)}`;
+  modalImg.src = url;
+  modalImg.onerror = () => {
+    modalImg.src = "https://source.unsplash.com/400x300/?fitness,workout";
+  };
+
   modal.classList.add("show");
 }
 
 modalClose.onclick = ()=> modal.classList.remove("show");
 window.onclick = e => { if(e.target === modal) modal.classList.remove("show"); };
+
+// Event Listener für Select
 document.getElementById("daySelector").addEventListener("change", showTraining);
